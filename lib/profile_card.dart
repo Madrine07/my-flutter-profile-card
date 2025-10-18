@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart'; // To open URLs
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
+  //method to launch URLs safely
+  Future<void> _launchUrl(String url) async {
+    final Uri uri = Uri.parse(url);
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      throw Exception('Could not launch $url');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // AppBar with cyan theme
+      // Top AppBar
       appBar: AppBar(
         title: const Text('Profile Card'),
         centerTitle: true,
@@ -14,8 +25,9 @@ class ProfileScreen extends StatelessWidget {
         elevation: 4,
       ),
 
-      // Body with gradient cyan background
-      body: SingleChildScrollView( // 
+      // Body section with gradient background
+      body: SingleChildScrollView(
+        // Prevents overflow by allowing vertical scrolling
         child: Container(
           width: double.infinity,
           decoration: const BoxDecoration(
@@ -28,9 +40,10 @@ class ProfileScreen extends StatelessWidget {
           child: Center(
             child: Padding(
               padding: const EdgeInsets.all(20.0),
-              // Card container
+              // Profile card container
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 20),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 30, horizontal: 20),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(25),
@@ -45,7 +58,7 @@ class ProfileScreen extends StatelessWidget {
                 width: 320,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center, 
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     // Profile Image
                     const CircleAvatar(
@@ -57,7 +70,7 @@ class ProfileScreen extends StatelessWidget {
                     // Name
                     const Text(
                       'Nansimbi Madrine Denla',
-                      textAlign: TextAlign.center, 
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
@@ -67,9 +80,9 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
 
-                    // Title
+                    // Job title
                     const Text(
-                      'Flutter Developer',
+                      'Flutter Developer and A computer Science Student',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -79,7 +92,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
 
-                    // Divider
+                    // Divider line
                     Divider(
                       color: Colors.cyan.shade300,
                       thickness: 1,
@@ -88,22 +101,42 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
 
-                    // Contact Info Cards
+                    // Contact info cards
                     _buildContactCard(Icons.phone, '+256 760 956767'),
                     const SizedBox(height: 10),
                     _buildContactCard(Icons.email, 'denladunamis@gmail.com'),
-
                     const SizedBox(height: 20),
 
-                    // Social Icons Row
+                    // socials
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
-                        Icon(Icons.facebook, color: Colors.cyan, size: 28),
-                        SizedBox(width: 20),
-                        Icon(Icons.camera_alt, color: Colors.cyan, size: 28),
-                        SizedBox(width: 20),
-                        Icon(Icons.work, color: Colors.cyan, size: 28),
+                      children: [
+                        IconButton(
+                            icon: const FaIcon(FontAwesomeIcons.xTwitter, 
+                                color: Colors.black),
+                              onPressed: () {
+                                 _launchUrl(
+                                     'https://x.com/dunamis25172?t=Qwa9oWlWkikfGR1jEBPTDw&s=09');
+                                    },
+                                  ),
+                        const SizedBox(width: 20),
+                        IconButton(
+                          icon: const Icon(FontAwesomeIcons.github,
+                              color: Colors.cyan, size: 28),
+                          onPressed: () {
+                            _launchUrl(
+                                'https://github.com/Madrine07');
+                          },
+                        ),
+                        const SizedBox(width: 20),
+                        IconButton(
+                          icon: const Icon(Icons.work,
+                              color: Colors.cyan, size: 28),
+                          onPressed: () {
+                            _launchUrl(
+                                'https://www.linkedin.com/in/madrine-denla-nansimbi-7192132b9/');
+                          },
+                        ),
                       ],
                     ),
                   ],
@@ -116,7 +149,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  // Helper method to create rounded contact cards
+  //widget to create nice contact cards
   static Widget _buildContactCard(IconData icon, String text) {
     return Card(
       elevation: 4,
